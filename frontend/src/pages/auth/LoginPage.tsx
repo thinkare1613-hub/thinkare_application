@@ -1,5 +1,16 @@
+import { useState } from "react";
 import type { FormEvent } from "react";
-import { Check, Eye, LockKeyhole, Mail, Phone, Sparkles, ShieldCheck } from "lucide-react";
+
+import {
+  Check,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  Phone,
+  Sparkles,
+  ShieldCheck,
+} from "lucide-react"
 
 type LoginPageProps = {
   authMode: "clinic_admin" | "doctor" | "patient";
@@ -161,7 +172,7 @@ export function LoginPage({
                 </label>
               )}
 
-              {authMode === "clinic_admin" || authMode === "patient" ? (
+              {authMode === "clinic_admin" || authMode === "doctor" || authMode === "patient" ? (
                 <div className="mt-7">
                   <div className="flex items-center justify-between">
                     <label className="text-[1.05rem] font-medium text-[#2b3d3a]">
